@@ -29,16 +29,20 @@
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="/"><span class="logo">JM</span><span>JEE PYQ MASTER</span></a>
+    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
+  </div>
+</header>
+<div class="nav-strip">
+  <div class="wrap nav-strip-inner">
     <nav class="nav-links" aria-label="Primary">
-      <a href="/" class="active">Home</a>
+      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/physics-pyqs">Physics</a>
       <a href="/chemistry-pyqs">Chemistry</a>
       <a href="/maths-pyqs">Maths</a>
       <a href="/2027-high-roi">2027 Pack</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
   </div>
-</header>
+</div>
 <main class="wrap">
 
 <section class="hero">
@@ -63,13 +67,13 @@
   <div class="card preview" aria-label="Try a real 2026 JEE Main question">
     <div class="pv-head">
       <span>Try a Real 2026 PYQ</span>
-      <div class="pv-tabs">
-        <button type="button" class="pv-tab active" data-tab="phy">Phy</button>
-        <button type="button" class="pv-tab" data-tab="chem">Chem</button>
-        <button type="button" class="pv-tab" data-tab="math">Math</button>
+      <div class="pv-tabs" role="tablist" aria-label="Preview question subjects">
+        <button type="button" class="pv-tab active" id="pvTab-phy" data-tab="phy" role="tab" aria-selected="true" aria-controls="pvBox" tabindex="0">Phy</button>
+        <button type="button" class="pv-tab" id="pvTab-chem" data-tab="chem" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1">Chem</button>
+        <button type="button" class="pv-tab" id="pvTab-math" data-tab="math" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1">Math</button>
       </div>
     </div>
-    <div class="pv-body" id="pvBox"></div>
+    <div class="pv-body" id="pvBox" role="tabpanel" aria-labelledby="pvTab-phy"></div>
   </div>
 </section>
 
@@ -88,19 +92,19 @@
       <span class="tag">Physics · 4,230 Qs</span>
       <h3>34 Chapters &amp; Weightage</h3>
       <p>From Rotational Motion &amp; Dimensions to Ray Optics, Modern Physics &amp; Logic Gates — see exact 2024–2026 shift frequency.</p>
-      <strong class="tile-link">View Physics Breakdown →</strong>
+      <strong class="tile-link">View Physics Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
     <a class="tile" href="/chemistry-pyqs">
       <span class="tag">Chemistry · 4,230 Qs</span>
       <h3>29 Chapters &amp; Weightage</h3>
       <p>d &amp; f Block, Coordination Compounds, Kinetics, GOC, Biomolecules &amp; Thermodynamics ranked by real recent frequency.</p>
-      <strong class="tile-link">View Chemistry Breakdown →</strong>
+      <strong class="tile-link">View Chemistry Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
     <a class="tile" href="/maths-pyqs">
       <span class="tag">Mathematics · 4,230 Qs</span>
       <h3>30 Chapters &amp; Weightage</h3>
       <p>Vectors, 3D Lines, Differential Equations, Area Under Curves, Quadratic, AP &amp; Matrices with exact recurring subtopics.</p>
-      <strong class="tile-link">View Maths Breakdown →</strong>
+      <strong class="tile-link">View Maths Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
   </div>
 </section>
@@ -112,13 +116,14 @@
     <p>Filtered strictly to the 2024+ rationalized syllabus (778 deleted-syllabus questions removed). Covers ≥18/25 Physics, ≥15/25 Chemistry, and ≥15/25 Maths in every single 2024–2026 shift (including blind 2025–2026 tests).</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="/2027-high-roi">See 58-Shift Proof →</a>
-      <a class="btn btn-ghost" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Open Question Bank</a>
+      <a class="btn btn-secondary btn-ghost" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Open Question Bank</a>
     </div>
   </div>
   <div class="dark-metrics mono">
-    <div class="dark-metric"><span>Physics (100 st)</span><strong>min 18 · avg 22.0/25</strong></div>
-    <div class="dark-metric"><span>Chemistry (45 st)</span><strong>min 15 · avg 18.3/25</strong></div>
-    <div class="dark-metric"><span>Maths (43 st)</span><strong>min 15 · avg 19.9/25</strong></div>
+    <div class="dark-metric"><span>Physics (100 st)</span><strong>min 18 · avg 22.0 Qs/shift</strong></div>
+    <div class="dark-metric"><span>Chemistry (45 st)</span><strong>min 15 · avg 18.3 Qs/shift</strong></div>
+    <div class="dark-metric"><span>Maths (43 st)</span><strong>min 15 · avg 19.9 Qs/shift</strong></div>
+    <p class="dark-footnote">58-shift averages (2024–2026): 2024 shifts had 30 questions per subject; 2025–2026 shifts had 25 questions per subject.</p>
   </div>
 </section>
 
@@ -138,12 +143,18 @@
   <details><summary>Is JEE PYQ MASTER completely free?</summary><p>Yes. All 12,690 official JEE Main PYQs (2019–2026), diagrams, solutions, and CBT mocks are 100% free with instant Guest access.</p></details>
   <details><summary>Which JEE Main papers are covered?</summary><p>All 150 verified B.E./B.Tech shifts from 2019 through 2026 (including Jan &amp; Apr 2026 sessions), evenly balanced across Physics (4,230), Chemistry (4,230), and Mathematics (4,230).</p></details>
   <details><summary>Is login required to start practicing?</summary><p>No. Tap <strong>Start Solving Free (No Login)</strong> to jump straight in as a guest. Google Sign-In is completely optional for cloud progress sync.</p></details>
-  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi" class="inline-link">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
+  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
 </section>
 
 <script>
 const SAMPLES = {
   phy: {
+    label: "Phy",
+    subject: "Physics",
+    chapter: "Ray Optics",
+    nextTab: "chem",
+    nextLabel: "Try Chemistry",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Jan 22 Shift 2 · Ray Optics",
     q: "In parallax method for the determination of focal length of a concave mirror, the object should always be placed:",
     ops: ["between the focus (F) and the centre of curvature (C)", "at any point beyond the focus (F) of the mirror", "beyond the centre of curvature (C) of the mirror", "between the pole (P) and the focus (F) of the mirror"],
@@ -151,6 +162,12 @@ const SAMPLES = {
     tip: "Real image forms only when the object is placed beyond F (for concave mirror)."
   },
   chem: {
+    label: "Chem",
+    subject: "Chemistry",
+    chapter: "Biomolecules",
+    nextTab: "math",
+    nextLabel: "Try Maths",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Jan 23 Shift 2 · Biomolecules",
     q: "Both human DNA and RNA are chiral molecules. The chirality in DNA and RNA arises due to the presence of:",
     ops: ["Base unit", "Chiral phosphate unit", "D-sugar component", "L-sugar component"],
@@ -158,6 +175,12 @@ const SAMPLES = {
     tip: "β-D-2-deoxyribose (DNA) and β-D-ribose (RNA) contain chiral carbon centers."
   },
   math: {
+    label: "Math",
+    subject: "Maths",
+    chapter: "Permutations & Combinations",
+    nextTab: "phy",
+    nextLabel: "Try Physics",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Apr 08 Shift 2 · Permutations & Combinations",
     q: "A person has three different bags and four different books. The number of ways in which he can put these books in the bags so that no bag is empty is:",
     ops: ["18", "36", "39", "72"],
@@ -165,29 +188,113 @@ const SAMPLES = {
     tip: "Distribution must be (2, 1, 1): choose 2 books = C(4,2)=6, arrange groups across 3 bags = 3! = 6 → 6 × 6 = 36."
   }
 };
+const attempts = {};
+const tabButtons = Array.from(document.querySelectorAll(".pv-tab"));
 let cur = "phy";
+
+function getNextTarget(tab) {
+  const d = SAMPLES[tab];
+  const candidates = [d.nextTab, SAMPLES[d.nextTab].nextTab];
+  const targetTab = candidates.find(k => !attempts[k]) || d.nextTab;
+  const label = targetTab === d.nextTab ? d.nextLabel : "Try " + SAMPLES[targetTab].subject;
+  return { tab: targetTab, label };
+}
+
+function syncTabs() {
+  tabButtons.forEach(b => {
+    const key = b.dataset.tab;
+    const isActive = key === cur;
+    const attempt = attempts[key];
+    const baseLabel = SAMPLES[key].label;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", String(isActive));
+    b.tabIndex = isActive ? 0 : -1;
+    if (attempt) {
+      if (attempt.correct) {
+        b.innerHTML = `<span class="pv-mark" aria-hidden="true">✓</span><span>${baseLabel}</span>`;
+        b.setAttribute("aria-label", `${baseLabel}, answered correctly`);
+      } else {
+        b.innerHTML = `<span class="pv-dot" aria-hidden="true"></span><span>${baseLabel}</span>`;
+        b.setAttribute("aria-label", `${baseLabel}, attempted`);
+      }
+    } else {
+      b.textContent = baseLabel;
+      b.removeAttribute("aria-label");
+    }
+  });
+  document.getElementById("pvBox").setAttribute("aria-labelledby", `pvTab-${cur}`);
+}
+
+function applyAttemptState(tab, selectedIndex) {
+  const d = SAMPLES[tab];
+  const isCorrect = selectedIndex === d.ans;
+  document.querySelectorAll("#pvBox .pv-opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === d.ans) b.classList.add("ok");
+    else if (j === selectedIndex && !isCorrect) b.classList.add("bad");
+  });
+  const fb = document.getElementById("pvFb");
+  fb.style.color = isCorrect ? "var(--ok)" : "var(--err)";
+  fb.textContent = (isCorrect ? "Correct! " : "Not quite — Answer is " + "ABCD"[d.ans] + ". ") + d.tip;
+  const next = getNextTarget(tab);
+  const nextBtn = document.getElementById("pvNext");
+  nextBtn.textContent = `${next.label} →`;
+  nextBtn.onclick = () => render(next.tab);
+  document.getElementById("pvActions").hidden = false;
+}
+
 function render(tab) {
   cur = tab;
   const d = SAMPLES[tab];
-  document.querySelectorAll(".pv-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const next = getNextTarget(tab);
+  syncTabs();
   document.getElementById("pvBox").innerHTML = `
     <div class="pv-meta"><span>${d.meta}</span><span class="mono">MCQ · +4/−1</span></div>
     <p class="pv-q">${d.q}</p>
     <div class="pv-opts">${d.ops.map((t, i) => `<button type="button" class="pv-opt" data-i="${i}"><strong class="mono">${"ABCD"[i]}</strong><span>${t}</span></button>`).join("")}</div>
-    <div class="pv-fb" id="pvFb"></div>`;
-  document.querySelectorAll(".pv-opt").forEach(btn => btn.onclick = () => {
-    const i = Number(btn.dataset.i);
-    document.querySelectorAll(".pv-opt").forEach((b, j) => {
-      b.disabled = true;
-      if (j === d.ans) b.classList.add("ok");
-      else if (j === i && i !== d.ans) b.classList.add("bad");
+    <div class="pv-fb" id="pvFb" role="status" aria-live="polite"></div>
+    <div class="pv-actions" id="pvActions" hidden>
+      <div class="pv-actions-main">
+        <a class="pv-btn pv-btn-primary" href="${d.practiceUrl}">Practice ${d.chapter} →</a>
+        <button type="button" class="pv-btn pv-btn-secondary" id="pvNext">${next.label} →</button>
+      </div>
+      <button type="button" class="pv-btn pv-btn-ghost" id="pvRetry">Retry</button>
+    </div>`;
+  document.getElementById("pvNext").onclick = () => render(getNextTarget(cur).tab);
+  document.getElementById("pvRetry").onclick = () => {
+    delete attempts[cur];
+    render(cur);
+    const firstOpt = document.querySelector("#pvBox .pv-opt");
+    if (firstOpt) firstOpt.focus();
+  };
+  if (attempts[tab]) {
+    applyAttemptState(tab, attempts[tab].selected);
+  } else {
+    document.querySelectorAll("#pvBox .pv-opt").forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.i);
+      attempts[tab] = { selected: i, correct: i === d.ans };
+      applyAttemptState(tab, i);
+      syncTabs();
     });
-    const fb = document.getElementById("pvFb");
-    fb.style.color = i === d.ans ? "var(--ok)" : "var(--err)";
-    fb.textContent = (i === d.ans ? "Correct! " : "Not quite — Answer is " + "ABCD"[d.ans] + ". ") + d.tip;
-  });
+  }
 }
-document.querySelectorAll(".pv-tab").forEach(b => b.onclick = () => render(b.dataset.tab));
+
+tabButtons.forEach((b, idx) => {
+  b.onclick = () => render(b.dataset.tab);
+  b.onkeydown = e => {
+    let targetIdx = -1;
+    if (e.key === "ArrowRight") targetIdx = (idx + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") targetIdx = 0;
+    else if (e.key === "End") targetIdx = tabButtons.length - 1;
+    if (targetIdx !== -1) {
+      e.preventDefault();
+      const target = tabButtons[targetIdx];
+      render(target.dataset.tab);
+      target.focus();
+    }
+  };
+});
 render("phy");
 </script>
 
