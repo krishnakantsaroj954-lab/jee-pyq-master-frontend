@@ -68,7 +68,8 @@ h1 em{font-style:normal;color:var(--accent)}
 .pv-q{font-weight:600;font-size:14.5px;margin:0 0 14px;color:var(--ink)}
 .pv-opts{display:grid;gap:8px}
 .pv-opt{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--canvas);font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
-.pv-opt:hover{border-color:var(--accent)}
+.pv-opt:not([aria-disabled="true"]):hover{border-color:var(--accent)}
+.pv-opt[aria-disabled="true"]{cursor:default}
 .pv-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
 .pv-opt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
 .pv-fb{margin-top:10px;font-size:13px;font-weight:600;min-height:20px}
@@ -144,17 +145,20 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
     </div>
   </div>
 
-  <div class="card preview" aria-label="Try a real 2026 JEE Main question">
+  <section class="card preview" aria-label="Try a real 2026 JEE Main question">
     <div class="pv-head">
       <span>Try a Real 2026 PYQ</span>
-      <div class="pv-tabs">
-        <button type="button" class="pv-tab active" data-tab="phy">Phy</button>
-        <button type="button" class="pv-tab" data-tab="chem">Chem</button>
-        <button type="button" class="pv-tab" data-tab="math">Math</button>
+      <div class="pv-tabs" role="tablist" aria-label="Subject">
+        <button type="button" id="pvTabPhy" class="pv-tab active" role="tab" aria-selected="true" aria-controls="pvBox" tabindex="0" data-tab="phy">Phy</button>
+        <button type="button" id="pvTabChem" class="pv-tab" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1" data-tab="chem">Chem</button>
+        <button type="button" id="pvTabMath" class="pv-tab" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1" data-tab="math">Math</button>
       </div>
     </div>
-    <div class="pv-body" id="pvBox"></div>
-  </div>
+    <div class="pv-body" id="pvBox" role="tabpanel" aria-labelledby="pvTabPhy">
+      <div id="pvContent"></div>
+      <div class="pv-fb" id="pvFb" role="status" aria-live="polite"></div>
+    </div>
+  </section>
 </section>
 
 <section class="stats-strip" aria-label="Question bank statistics">
@@ -250,28 +254,55 @@ const SAMPLES = {
   }
 };
 let cur = "phy";
+const pvTabs = Array.from(document.querySelectorAll(".pv-tab"));
 function render(tab) {
   cur = tab;
   const d = SAMPLES[tab];
-  document.querySelectorAll(".pv-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-  document.getElementById("pvBox").innerHTML = `
+  let answered = false;
+  let activeTabId = "pvTabPhy";
+  pvTabs.forEach(b => {
+    const isActive = b.dataset.tab === tab;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", String(isActive));
+    b.tabIndex = isActive ? 0 : -1;
+    if (isActive) activeTabId = b.id;
+  });
+  document.getElementById("pvBox").setAttribute("aria-labelledby", activeTabId);
+  const fb = document.getElementById("pvFb");
+  fb.textContent = "";
+  fb.style.color = "";
+  document.getElementById("pvContent").innerHTML = `
     <div class="pv-meta"><span>${d.meta}</span><span class="mono">MCQ · +4/−1</span></div>
     <p class="pv-q">${d.q}</p>
-    <div class="pv-opts">${d.ops.map((t, i) => `<button type="button" class="pv-opt" data-i="${i}"><strong class="mono">${"ABCD"[i]}</strong><span>${t}</span></button>`).join("")}</div>
-    <div class="pv-fb" id="pvFb"></div>`;
-  document.querySelectorAll(".pv-opt").forEach(btn => btn.onclick = () => {
+    <div class="pv-opts">${d.ops.map((t, i) => `<button type="button" class="pv-opt" data-i="${i}"><strong class="mono">${"ABCD"[i]}</strong><span>${t}</span></button>`).join("")}</div>`;
+  document.querySelectorAll("#pvContent .pv-opt").forEach(btn => btn.onclick = () => {
+    if (answered) return;
+    answered = true;
     const i = Number(btn.dataset.i);
-    document.querySelectorAll(".pv-opt").forEach((b, j) => {
-      b.disabled = true;
+    document.querySelectorAll("#pvContent .pv-opt").forEach((b, j) => {
+      b.setAttribute("aria-disabled", "true");
       if (j === d.ans) b.classList.add("ok");
       else if (j === i && i !== d.ans) b.classList.add("bad");
     });
-    const fb = document.getElementById("pvFb");
     fb.style.color = i === d.ans ? "var(--ok)" : "var(--err)";
     fb.textContent = (i === d.ans ? "Correct! " : "Not quite — Answer is " + "ABCD"[d.ans] + ". ") + d.tip;
   });
 }
-document.querySelectorAll(".pv-tab").forEach(b => b.onclick = () => render(b.dataset.tab));
+pvTabs.forEach((b, idx) => {
+  b.onclick = () => render(b.dataset.tab);
+  b.onkeydown = e => {
+    let nextIdx = -1;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % pvTabs.length;
+    else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + pvTabs.length) % pvTabs.length;
+    else if (e.key === "Home") nextIdx = 0;
+    else if (e.key === "End") nextIdx = pvTabs.length - 1;
+    if (nextIdx !== -1) {
+      e.preventDefault();
+      pvTabs[nextIdx].focus();
+      render(pvTabs[nextIdx].dataset.tab);
+    }
+  };
+});
 render("phy");
 </script>
 
