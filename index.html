@@ -40,12 +40,14 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:var(--focus-offset)}
 .wrap{width:min(1140px,calc(100% - 32px));margin-inline:auto}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.top{position:sticky;top:0;z-index:20;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:5px 4px;border-radius:10px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:20;height:64px;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;min-height:var(--touch);padding:5px 4px;border-radius:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#119e8e,#07303c);color:#e8fffb;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink2)}
-.nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch);min-width:var(--touch);padding:10px 12px;border-radius:8px;transition:background .15s,color .15s}
+.nav-strip{position:sticky;top:0;z-index:21;height:64px;margin-top:-64px;pointer-events:none;display:flex;align-items:center}
+.nav-strip-inner{display:flex;align-items:center;justify-content:center;height:100%;pointer-events:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:13px;font-weight:600;color:var(--ink2);pointer-events:auto}
+.nav-links a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch);min-width:var(--touch);padding:6px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s}
 .nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--pill-ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch);min-width:var(--touch);padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.98)}
@@ -64,20 +66,37 @@ h1 em{font-style:normal;color:var(--accent)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
 .preview{overflow:hidden}
 .pv-head{background:var(--ocean);color:#eefaf8;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:700}
-.pv-tabs{display:flex;gap:6px}
-.pv-tab{display:inline-flex;align-items:center;justify-content:center;min-width:var(--touch);min-height:var(--touch);background:rgba(255,255,255,.1);color:#d6ece9;border:0;border-radius:8px;padding:0 12px;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.pv-tabs{display:flex;gap:4px}
+.pv-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:var(--touch);min-height:var(--touch);background:rgba(255,255,255,.1);color:#d6ece9;border:0;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .pv-tab:hover:not(.active){background:rgba(255,255,255,.18);color:#fff}
 .pv-tab.active{background:var(--bright);color:var(--ocean)}
 .pv-tab:focus-visible,.dark-band a:focus-visible{outline-color:var(--focus-ring-dark)}
+.pv-dot{width:6px;height:6px;border-radius:999px;background:#fb7185;flex-shrink:0}
+.pv-tab.active .pv-dot{background:#e11d48}
+.pv-mark{font-size:11px;line-height:1;color:var(--bright);font-weight:800}
+.pv-tab.active .pv-mark{color:#065f46}
 .pv-body{padding:18px}
 .pv-meta{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .pv-q{font-weight:600;font-size:14.5px;margin:0 0 14px;color:var(--ink)}
 .pv-opts{display:grid;gap:8px}
 .pv-opt{text-align:left;min-height:var(--touch);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--canvas);font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--ink);transition:border-color .15s,background .15s}
 .pv-opt:hover{border-color:var(--accent)}
+  .pv-opt:disabled{cursor:default}
 .pv-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
 .pv-opt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
 .pv-fb{margin-top:10px;font-size:13px;font-weight:600;min-height:20px}
+.pv-actions{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.pv-actions[hidden]{display:none}
+.pv-actions-main{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pv-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:700;line-height:1.25;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s,transform .12s;max-width:100%}
+.pv-btn:active{transform:scale(.98)}
+.pv-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pv-btn-primary{background:var(--accent);color:#fff}
+.pv-btn-primary:hover{background:var(--accent-h)}
+.pv-btn-secondary{background:var(--surface);border-color:var(--line);color:var(--ink2)}
+.pv-btn-secondary:hover{background:var(--subtle);color:var(--ink)}
+.pv-btn-ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:600}
+.pv-btn-ghost:hover{background:var(--subtle);color:var(--ink)}
 .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 38px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--accent);line-height:1.15}
@@ -109,15 +128,30 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:12p
 summary{font-weight:700;cursor:pointer;font-size:14.5px;min-height:var(--touch);padding:11px 0;line-height:1.45;border-radius:8px}
 details p{margin:0 0 12px;color:var(--ink2);font-size:14px}
 details p a{display:inline-flex;align-items:center;min-height:var(--touch);padding:0 4px;margin:-10px -4px;border-radius:6px}
+details p a,p a:not(.btn){color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+details p a:hover,details p a:focus-visible,p a:not(.btn):hover,p a:not(.btn):focus-visible{color:var(--accent-h);text-decoration-thickness:2px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;color:var(--muted);font-size:13px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
 .foot a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch);min-width:var(--touch);padding:0 6px;border-radius:8px;transition:color .15s}
 .foot a:hover{color:var(--accent)}
 @media(max-width:860px){
   .hero,.dark-band{grid-template-columns:1fr}
+  .hero{padding:20px 0 28px;gap:20px}
   .stats-strip{grid-template-columns:repeat(2,1fr)}
   .grid3,.grid2{grid-template-columns:1fr}
-  .nav-links{width:100%}
+  .pv-tab{padding:5px 8px}
+  .pv-actions{align-items:stretch}
+  .pv-actions-main{flex:1 1 auto}
+  .top{height:56px}
+  .nav{gap:10px}
+  .logo{width:32px;height:32px;border-radius:9px;font-size:12px}
+  .top .btn-sm{padding:7px 13px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .nav-strip{position:relative;top:auto;z-index:10;height:auto;margin-top:0;pointer-events:auto;background:var(--canvas);border-bottom:1px solid var(--line)}
+  .nav-strip::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(to left,var(--canvas) 18%,rgba(246,250,249,0))}
+  .nav-strip-inner{width:100%;justify-content:flex-start;pointer-events:auto}
+  .nav-links{width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:6px 40px 6px 16px;gap:6px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{padding:7px 12px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -130,16 +164,20 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="/"><span class="logo">JM</span><span>JEE PYQ MASTER</span></a>
+    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
+  </div>
+</header>
+<div class="nav-strip">
+  <div class="wrap nav-strip-inner">
     <nav class="nav-links" aria-label="Primary">
-      <a href="/" class="active">Home</a>
+      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/physics-pyqs">Physics</a>
       <a href="/chemistry-pyqs">Chemistry</a>
       <a href="/maths-pyqs">Maths</a>
       <a href="/2027-high-roi">2027 Pack</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
   </div>
-</header>
+</div>
 <main class="wrap">
 
 <section class="hero">
@@ -164,13 +202,13 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
   <div class="card preview" aria-label="Try a real 2026 JEE Main question">
     <div class="pv-head">
       <span>Try a Real 2026 PYQ</span>
-      <div class="pv-tabs">
-        <button type="button" class="pv-tab active" data-tab="phy">Phy</button>
-        <button type="button" class="pv-tab" data-tab="chem">Chem</button>
-        <button type="button" class="pv-tab" data-tab="math">Math</button>
+      <div class="pv-tabs" role="tablist" aria-label="Preview question subjects">
+        <button type="button" class="pv-tab active" id="pvTab-phy" data-tab="phy" role="tab" aria-selected="true" aria-controls="pvBox" tabindex="0">Phy</button>
+        <button type="button" class="pv-tab" id="pvTab-chem" data-tab="chem" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1">Chem</button>
+        <button type="button" class="pv-tab" id="pvTab-math" data-tab="math" role="tab" aria-selected="false" aria-controls="pvBox" tabindex="-1">Math</button>
       </div>
     </div>
-    <div class="pv-body" id="pvBox"></div>
+    <div class="pv-body" id="pvBox" role="tabpanel" aria-labelledby="pvTab-phy"></div>
   </div>
 </section>
 
@@ -217,9 +255,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
     </div>
   </div>
   <div style="display:grid;gap:10px;font-size:13.5px" class="mono">
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Physics (100 st)</span><strong style="color:var(--bright)">min 18 · avg 22.0/25</strong></div>
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Chemistry (45 st)</span><strong style="color:var(--bright)">min 15 · avg 18.3/25</strong></div>
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Maths (43 st)</span><strong style="color:var(--bright)">min 15 · avg 19.9/25</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Physics (100 st)</span><strong style="color:var(--bright)">min 18 · avg 22.0 Qs/shift</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Chemistry (45 st)</span><strong style="color:var(--bright)">min 15 · avg 18.3 Qs/shift</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Maths (43 st)</span><strong style="color:var(--bright)">min 15 · avg 19.9 Qs/shift</strong></div>
+    <p style="margin:2px 0 0;font-size:12px;line-height:1.45;color:#b8d7d3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">58-shift averages (2024–2026): 2024 shifts had 30 questions per subject; 2025–2026 shifts had 25 questions per subject.</p>
   </div>
 </section>
 
@@ -239,12 +278,18 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
   <details><summary>Is JEE PYQ MASTER completely free?</summary><p>Yes. All 12,690 official JEE Main PYQs (2019–2026), diagrams, solutions, and CBT mocks are 100% free with instant Guest access.</p></details>
   <details><summary>Which JEE Main papers are covered?</summary><p>All 150 verified B.E./B.Tech shifts from 2019 through 2026 (including Jan &amp; Apr 2026 sessions), evenly balanced across Physics (4,230), Chemistry (4,230), and Mathematics (4,230).</p></details>
   <details><summary>Is login required to start practicing?</summary><p>No. Tap <strong>Start Solving Free (No Login)</strong> to jump straight in as a guest. Google Sign-In is completely optional for cloud progress sync.</p></details>
-  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi" style="color:var(--accent);font-weight:700">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
+  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
 </section>
 
 <script>
 const SAMPLES = {
   phy: {
+    label: "Phy",
+    subject: "Physics",
+    chapter: "Ray Optics",
+    nextTab: "chem",
+    nextLabel: "Try Chemistry",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Jan 22 Shift 2 · Ray Optics",
     q: "In parallax method for the determination of focal length of a concave mirror, the object should always be placed:",
     ops: ["between the focus (F) and the centre of curvature (C)", "at any point beyond the focus (F) of the mirror", "beyond the centre of curvature (C) of the mirror", "between the pole (P) and the focus (F) of the mirror"],
@@ -252,6 +297,12 @@ const SAMPLES = {
     tip: "Real image forms only when the object is placed beyond F (for concave mirror)."
   },
   chem: {
+    label: "Chem",
+    subject: "Chemistry",
+    chapter: "Biomolecules",
+    nextTab: "math",
+    nextLabel: "Try Maths",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Jan 23 Shift 2 · Biomolecules",
     q: "Both human DNA and RNA are chiral molecules. The chirality in DNA and RNA arises due to the presence of:",
     ops: ["Base unit", "Chiral phosphate unit", "D-sugar component", "L-sugar component"],
@@ -259,6 +310,12 @@ const SAMPLES = {
     tip: "β-D-2-deoxyribose (DNA) and β-D-ribose (RNA) contain chiral carbon centers."
   },
   math: {
+    label: "Math",
+    subject: "Maths",
+    chapter: "Permutations & Combinations",
+    nextTab: "phy",
+    nextLabel: "Try Physics",
+    practiceUrl: "https://jee-pyq-master-frontend.k63920710.workers.dev/app",
     meta: "JEE Main 2026 · Apr 08 Shift 2 · Permutations & Combinations",
     q: "A person has three different bags and four different books. The number of ways in which he can put these books in the bags so that no bag is empty is:",
     ops: ["18", "36", "39", "72"],
@@ -266,29 +323,113 @@ const SAMPLES = {
     tip: "Distribution must be (2, 1, 1): choose 2 books = C(4,2)=6, arrange groups across 3 bags = 3! = 6 → 6 × 6 = 36."
   }
 };
+const attempts = {};
+const tabButtons = Array.from(document.querySelectorAll(".pv-tab"));
 let cur = "phy";
+
+function getNextTarget(tab) {
+  const d = SAMPLES[tab];
+  const candidates = [d.nextTab, SAMPLES[d.nextTab].nextTab];
+  const targetTab = candidates.find(k => !attempts[k]) || d.nextTab;
+  const label = targetTab === d.nextTab ? d.nextLabel : "Try " + SAMPLES[targetTab].subject;
+  return { tab: targetTab, label };
+}
+
+function syncTabs() {
+  tabButtons.forEach(b => {
+    const key = b.dataset.tab;
+    const isActive = key === cur;
+    const attempt = attempts[key];
+    const baseLabel = SAMPLES[key].label;
+    b.classList.toggle("active", isActive);
+    b.setAttribute("aria-selected", String(isActive));
+    b.tabIndex = isActive ? 0 : -1;
+    if (attempt) {
+      if (attempt.correct) {
+        b.innerHTML = `<span class="pv-mark" aria-hidden="true">✓</span><span>${baseLabel}</span>`;
+        b.setAttribute("aria-label", `${baseLabel}, answered correctly`);
+      } else {
+        b.innerHTML = `<span class="pv-dot" aria-hidden="true"></span><span>${baseLabel}</span>`;
+        b.setAttribute("aria-label", `${baseLabel}, attempted`);
+      }
+    } else {
+      b.textContent = baseLabel;
+      b.removeAttribute("aria-label");
+    }
+  });
+  document.getElementById("pvBox").setAttribute("aria-labelledby", `pvTab-${cur}`);
+}
+
+function applyAttemptState(tab, selectedIndex) {
+  const d = SAMPLES[tab];
+  const isCorrect = selectedIndex === d.ans;
+  document.querySelectorAll("#pvBox .pv-opt").forEach((b, j) => {
+    b.disabled = true;
+    if (j === d.ans) b.classList.add("ok");
+    else if (j === selectedIndex && !isCorrect) b.classList.add("bad");
+  });
+  const fb = document.getElementById("pvFb");
+  fb.style.color = isCorrect ? "var(--ok)" : "var(--err)";
+  fb.textContent = (isCorrect ? "Correct! " : "Not quite — Answer is " + "ABCD"[d.ans] + ". ") + d.tip;
+  const next = getNextTarget(tab);
+  const nextBtn = document.getElementById("pvNext");
+  nextBtn.textContent = `${next.label} →`;
+  nextBtn.onclick = () => render(next.tab);
+  document.getElementById("pvActions").hidden = false;
+}
+
 function render(tab) {
   cur = tab;
   const d = SAMPLES[tab];
-  document.querySelectorAll(".pv-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const next = getNextTarget(tab);
+  syncTabs();
   document.getElementById("pvBox").innerHTML = `
     <div class="pv-meta"><span>${d.meta}</span><span class="mono">MCQ · +4/−1</span></div>
     <p class="pv-q">${d.q}</p>
     <div class="pv-opts">${d.ops.map((t, i) => `<button type="button" class="pv-opt" data-i="${i}"><strong class="mono">${"ABCD"[i]}</strong><span>${t}</span></button>`).join("")}</div>
-    <div class="pv-fb" id="pvFb"></div>`;
-  document.querySelectorAll(".pv-opt").forEach(btn => btn.onclick = () => {
-    const i = Number(btn.dataset.i);
-    document.querySelectorAll(".pv-opt").forEach((b, j) => {
-      b.disabled = true;
-      if (j === d.ans) b.classList.add("ok");
-      else if (j === i && i !== d.ans) b.classList.add("bad");
+    <div class="pv-fb" id="pvFb" role="status" aria-live="polite"></div>
+    <div class="pv-actions" id="pvActions" hidden>
+      <div class="pv-actions-main">
+        <a class="pv-btn pv-btn-primary" href="${d.practiceUrl}">Practice ${d.chapter} →</a>
+        <button type="button" class="pv-btn pv-btn-secondary" id="pvNext">${next.label} →</button>
+      </div>
+      <button type="button" class="pv-btn pv-btn-ghost" id="pvRetry">Retry</button>
+    </div>`;
+  document.getElementById("pvNext").onclick = () => render(getNextTarget(cur).tab);
+  document.getElementById("pvRetry").onclick = () => {
+    delete attempts[cur];
+    render(cur);
+    const firstOpt = document.querySelector("#pvBox .pv-opt");
+    if (firstOpt) firstOpt.focus();
+  };
+  if (attempts[tab]) {
+    applyAttemptState(tab, attempts[tab].selected);
+  } else {
+    document.querySelectorAll("#pvBox .pv-opt").forEach(btn => btn.onclick = () => {
+      const i = Number(btn.dataset.i);
+      attempts[tab] = { selected: i, correct: i === d.ans };
+      applyAttemptState(tab, i);
+      syncTabs();
     });
-    const fb = document.getElementById("pvFb");
-    fb.style.color = i === d.ans ? "var(--ok)" : "var(--err)";
-    fb.textContent = (i === d.ans ? "Correct! " : "Not quite — Answer is " + "ABCD"[d.ans] + ". ") + d.tip;
-  });
+  }
 }
-document.querySelectorAll(".pv-tab").forEach(b => b.onclick = () => render(b.dataset.tab));
+
+tabButtons.forEach((b, idx) => {
+  b.onclick = () => render(b.dataset.tab);
+  b.onkeydown = e => {
+    let targetIdx = -1;
+    if (e.key === "ArrowRight") targetIdx = (idx + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") targetIdx = 0;
+    else if (e.key === "End") targetIdx = tabButtons.length - 1;
+    if (targetIdx !== -1) {
+      e.preventDefault();
+      const target = tabButtons[targetIdx];
+      render(target.dataset.tab);
+      target.focus();
+    }
+  };
+});
 render("phy");
 </script>
 
