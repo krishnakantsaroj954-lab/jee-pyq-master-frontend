@@ -21,113 +21,7 @@
 <meta name="twitter:description" content="Empirical JEE Main 2027 high-ROI analysis across 58 rationalized shifts (2024–2026). See top Physics, Chemistry, and Maths recurring subtopics backed by blind out-of-sample data.">
 <meta name="twitter:image" content="https://jeepyqmaster.pages.dev/og-image.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c8577'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='26'%3EJM%3C/text%3E%3C/svg%3E">
-<style>
-:root{
-  --canvas:#f6faf9;--surface:#ffffff;--subtle:#edf4f2;--ink:#091d26;--ink2:#314954;
-  --muted:#526b75;--line:#d8e5e2;--ocean:#07202b;--ocean2:#0c3140;
-  --accent:#0c8577;--accent-h:#096c61;--accent-soft:#e3f6f2;--bright:#4ae0c8;
-  --ok:#15803d;--ok-bg:#dcfce7;--err:#b91c1c;--err-bg:#fee2e2;
-  --shadow:0 20px 50px -22px rgba(7,32,43,.22),0 4px 12px -4px rgba(7,32,43,.08);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1140px,calc(100% - 32px));margin-inline:auto}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.top{position:sticky;top:0;z-index:20;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em}
-.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#119e8e,#07303c);color:#e8fffb;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink2)}
-.nav-links a{padding:6px 10px;border-radius:8px}
-.nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s}
-.btn:active{transform:scale(.98)}
-.btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-h)}
-.btn-secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
-.btn-secondary:hover{background:var(--subtle)}
-.hero{padding:46px 0 36px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;border:1px solid rgba(12,133,119,.22)}
-h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 14px}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:16px;color:var(--ink2);margin:0 0 22px;max-width:560px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.meta-row{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted);font-weight:500}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-.preview{overflow:hidden}
-.pv-head{background:var(--ocean);color:#eefaf8;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
-.pv-tabs{display:flex;gap:4px}
-.pv-tab{background:rgba(255,255,255,.1);color:#d6ece9;border:0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer}
-.pv-tab.active{background:var(--bright);color:var(--ocean)}
-.pv-body{padding:18px}
-.pv-meta{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
-.pv-q{font-weight:600;font-size:14.5px;margin:0 0 14px;color:var(--ink)}
-.pv-opts{display:grid;gap:8px}
-.pv-opt{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--canvas);font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
-.pv-opt:hover{border-color:var(--accent)}
-.pv-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
-.pv-opt.bad{background:var(--err-bg);border-color:var(--err);color:var(--err)}
-.pv-fb{margin-top:10px;font-size:13px;font-weight:600;min-height:20px}
-.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 38px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--accent);line-height:1.15}
-.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
-.sec{padding:26px 0}
-.sec h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;margin:0 0 8px}
-.sec-sub{color:var(--muted);margin:0 0 20px;font-size:14.5px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.tile h3{margin:0;font-size:17px}
-.tile p{margin:0;font-size:13.5px;color:var(--ink2);flex:1}
-.tile .tag{font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
-.dark-band{background:linear-gradient(135deg,var(--ocean),#0b3d4a);color:#f0fbfa;border-radius:20px;padding:30px;margin:22px 0;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-.dark-band p{color:#c9e2df;margin:8px 0 18px}
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-table{width:100%;border-collapse:collapse;font-size:13.5px;text-align:left}
-th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
-th{background:var(--subtle);font-weight:700;font-size:12.5px;color:var(--ink2);white-space:nowrap}
-tr:last-child td{border-bottom:0}
-.num{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
-.bar{display:inline-block;height:8px;border-radius:99px;background:var(--accent);vertical-align:middle;margin-right:8px}
-.proof-table td.col-target{white-space:nowrap}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer;font-size:14.5px}
-details p{margin:8px 0 0;color:var(--ink2);font-size:14px}
-footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;color:var(--muted);font-size:13px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
-.foot a:hover{color:var(--accent)}
-@media(max-width:860px){
-  .hero,.dark-band{grid-template-columns:1fr}
-  .stats-strip{grid-template-columns:repeat(2,1fr)}
-  .grid3,.grid2{grid-template-columns:1fr}
-  .nav-links{width:100%}
-  .table-wrap{overflow-x:visible;border:0;border-radius:0;background:transparent}
-  .proof-table,.proof-table tbody,.subtopic-table,.subtopic-table tbody{display:block;width:100%}
-  .proof-table thead,.subtopic-table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .proof-table tbody,.subtopic-table tbody{display:flex;flex-direction:column;gap:10px}
-  .proof-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 1px 3px rgba(7,32,43,.04)}
-  .proof-table td{padding:0;border-bottom:0;text-align:left}
-  .proof-table td.col-subject{grid-column:1/2;font-size:16px;color:var(--ink);align-self:center}
-  .proof-table td.col-target{grid-column:2/3;text-align:right;white-space:nowrap;font-size:14px;font-weight:700;color:var(--accent)}
-  .proof-table td.col-target::before{content:attr(data-label);display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px}
-  .proof-table td.col-stat{padding-top:8px;border-top:1px solid var(--subtle);font-size:14px;font-weight:700;color:var(--ink)}
-  .proof-table td.col-stat::before,.proof-table td.col-proof::before{content:attr(data-label);display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px}
-  .proof-table td.col-proof{grid-column:1/-1;background:var(--canvas);border:1px solid var(--subtle);border-radius:9px;padding:8px 10px;font-size:13px;color:var(--ink)}
-  .proof-table td.col-proof strong{color:var(--accent)}
-  .subtopic-table tr{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(7,32,43,.04)}
-  .subtopic-table td{padding:0;border-bottom:0}
-  .subtopic-table td.col-rank{position:absolute;top:12px;left:14px;min-width:36px;height:24px;padding:0 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:11.5px;display:flex;align-items:center;justify-content:center;text-align:center}
-  .subtopic-table td.col-subtopic{grid-column:1/-1;padding:0 0 10px 44px;border-bottom:1px solid var(--subtle);min-height:24px;font-size:13.5px;line-height:1.4;color:var(--ink2)}
-  .subtopic-table td.col-subtopic strong{color:var(--ink)}
-  .subtopic-table td.col-ratio{padding-top:9px;text-align:left;font-size:13px;font-weight:700;color:var(--ink)}
-  .subtopic-table td.col-ratio strong{color:var(--accent)}
-  .subtopic-table td.col-ratio::before{content:attr(data-label);display:block;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin-bottom:2px;white-space:nowrap}
-}
-</style>
+<link rel="stylesheet" href="/styles.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "JEE Main 2027 High-ROI 998-PYQ Proof", "url": "https://jeepyqmaster.pages.dev/2027-high-roi", "dateModified": "2026-12-30"}</script>
 </head>
 <body>
@@ -146,9 +40,9 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
 </header>
 <main class="wrap">
 
-<section class="sec" style="padding-top:34px">
+<section class="sec sec-subpage">
   <span class="pill">Clean 2024+ Rationalized Syllabus · 778 Deleted Qs Removed</span>
-  <h1 style="font-size:clamp(26px,3.8vw,40px)">JEE Main 2027 <em>High-ROI</em> 998-PYQ Pack &amp; Proof</h1>
+  <h1>JEE Main 2027 <em>High-ROI</em> 998-PYQ Pack &amp; Proof</h1>
   <p class="lead">
     Honest empirical analysis across 58 rationalized-syllabus shifts (2024–2026). Core subtopics were chosen strictly on 2019–2024 clean data and blindly tested on unseen 2025–2026 papers (38 shifts).
   </p>
@@ -157,7 +51,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
     <a class="btn btn-secondary" href="/">← Back to Home</a>
   </div>
 
-  <div class="table-wrap" style="margin:18px 0 26px">
+  <div class="table-wrap table-wrap-spaced">
     <table class="proof-table">
       <thead><tr><th>Subject</th><th class="num">Target</th><th class="num">Core Subtopics</th><th class="num">Curated PYQs</th><th class="num">2024–26 (58 sh)</th><th class="num">Blind 2025–26 (38 sh)</th></tr></thead>
       <tbody>
@@ -168,25 +62,25 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
     </table>
   </div>
 
-  <p style="font-size:13.5px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px">
+  <p class="callout-note">
     <strong>Honest Note:</strong> No one can give a 100% guarantee on a future NTA paper — exam twists happen, and accuracy depends on your mastery. Even in 2025–2026 Physics, NTA slipped <strong>8 edge questions</strong> from pre-2024 deleted topics (4 Potentiometer, 3 Radioactivity, 1 Carnot Engine). What this table proves is historical subtopic stability across every single 2024–2026 shift.
   </p>
 
-  <h2 style="margin-top:28px">Top 12 Recurring Physics Subtopics</h2>
+  <h2 class="subtopic-heading">Top 12 Recurring Physics Subtopics</h2>
   <div class="table-wrap"><table class="subtopic-table"><thead><tr><th class="num">Rank</th><th>Chapter › Subtopic</th><th class="num">2024–26</th><th class="num">2025–26</th><th class="num">All 150</th></tr></thead><tbody><tr><td class='num col-rank'>#3</td><td class='col-subtopic'><strong>Units and Measurements</strong> › Dimensions &amp; Formulae</td><td class='num col-ratio' data-label='2024–26'><strong>44/58</strong></td><td class='num col-ratio' data-label='2025–26'>28/38</td><td class='num col-ratio' data-label='All 150'>99/150</td></tr><tr><td class='num col-rank'>#20</td><td class='col-subtopic'><strong>Ray Optics and Optical Instruments</strong> › Thin Lenses &amp; Combinations</td><td class='num col-ratio' data-label='2024–26'><strong>33/58</strong></td><td class='num col-ratio' data-label='2025–26'>24/38</td><td class='num col-ratio' data-label='All 150'>63/150</td></tr><tr><td class='num col-rank'>#8</td><td class='col-subtopic'><strong>Thermodynamics</strong> › Isothermal, Adiabatic, Isobaric &amp; Isochoric</td><td class='num col-ratio' data-label='2024–26'><strong>32/58</strong></td><td class='num col-ratio' data-label='2025–26'>19/38</td><td class='num col-ratio' data-label='All 150'>68/150</td></tr><tr><td class='num col-rank'>#1</td><td class='col-subtopic'><strong>Rotational Motion</strong> › Standard Bodies &amp; Theorems</td><td class='num col-ratio' data-label='2024–26'><strong>31/58</strong></td><td class='num col-ratio' data-label='2025–26'>17/38</td><td class='num col-ratio' data-label='All 150'>105/150</td></tr><tr><td class='num col-rank'>#16</td><td class='col-subtopic'><strong>Semiconductors and Logic Gates</strong> › Gate Combinations &amp; Truth Tables</td><td class='num col-ratio' data-label='2024–26'><strong>31/58</strong></td><td class='num col-ratio' data-label='2025–26'>21/38</td><td class='num col-ratio' data-label='All 150'>63/150</td></tr><tr><td class='num col-rank'>#6</td><td class='col-subtopic'><strong>Dual Nature of Matter and Radiation</strong> › Einstein&#x27;s Equation &amp; Stopping Potential</td><td class='num col-ratio' data-label='2024–26'><strong>30/58</strong></td><td class='num col-ratio' data-label='2025–26'>17/38</td><td class='num col-ratio' data-label='All 150'>76/150</td></tr><tr><td class='num col-rank'>#12</td><td class='col-subtopic'><strong>Wave Optics</strong> › Young&#x27;s Double Slit Experiment (YDSE)</td><td class='num col-ratio' data-label='2024–26'><strong>30/58</strong></td><td class='num col-ratio' data-label='2025–26'>21/38</td><td class='num col-ratio' data-label='All 150'>71/150</td></tr><tr><td class='num col-rank'>#13</td><td class='col-subtopic'><strong>Atomic Physics</strong> › Radius, Velocity &amp; Energy of Orbits</td><td class='num col-ratio' data-label='2024–26'><strong>27/58</strong></td><td class='num col-ratio' data-label='2025–26'>16/38</td><td class='num col-ratio' data-label='All 150'>53/150</td></tr><tr><td class='num col-rank'>#15</td><td class='col-subtopic'><strong>Nuclear Physics</strong> › Nuclear Radius, Density &amp; Mass Defect</td><td class='num col-ratio' data-label='2024–26'><strong>27/58</strong></td><td class='num col-ratio' data-label='2025–26'>15/38</td><td class='num col-ratio' data-label='All 150'>46/150</td></tr><tr><td class='num col-rank'>#2</td><td class='col-subtopic'><strong>Electromagnetic Waves</strong> › E-B Relation, Direction &amp; Speed</td><td class='num col-ratio' data-label='2024–26'><strong>26/58</strong></td><td class='num col-ratio' data-label='2025–26'>16/38</td><td class='num col-ratio' data-label='All 150'>95/150</td></tr><tr><td class='num col-rank'>#4</td><td class='col-subtopic'><strong>Oscillations (SHM)</strong> › Equation, Phase &amp; Velocity/Acceleration</td><td class='num col-ratio' data-label='2024–26'><strong>24/58</strong></td><td class='num col-ratio' data-label='2025–26'>11/38</td><td class='num col-ratio' data-label='All 150'>64/150</td></tr><tr><td class='num col-rank'>#5</td><td class='col-subtopic'><strong>Moving Charges and Magnetism</strong> › Straight Wire &amp; Current Loops</td><td class='num col-ratio' data-label='2024–26'><strong>22/58</strong></td><td class='num col-ratio' data-label='2025–26'>10/38</td><td class='num col-ratio' data-label='All 150'>64/150</td></tr></tbody></table></div>
 
-  <h2 style="margin-top:28px">Top 12 Recurring Chemistry Subtopics</h2>
+  <h2 class="subtopic-heading">Top 12 Recurring Chemistry Subtopics</h2>
   <div class="table-wrap"><table class="subtopic-table"><thead><tr><th class="num">Rank</th><th>Chapter › Subtopic</th><th class="num">2024–26</th><th class="num">2025–26</th><th class="num">All 150</th></tr></thead><tbody><tr><td class='num col-rank'>#1</td><td class='col-subtopic'><strong>d and f Block Elements</strong> › Electronic Config, Oxidation States &amp; Colour</td><td class='num col-ratio' data-label='2024–26'><strong>47/58</strong></td><td class='num col-ratio' data-label='2025–26'>29/38</td><td class='num col-ratio' data-label='All 150'>116/150</td></tr><tr><td class='num col-rank'>#2</td><td class='col-subtopic'><strong>Coordination Compounds</strong> › CFSE, Magnetic Moment &amp; Colour</td><td class='num col-ratio' data-label='2024–26'><strong>44/58</strong></td><td class='num col-ratio' data-label='2025–26'>31/38</td><td class='num col-ratio' data-label='All 150'>104/150</td></tr><tr><td class='num col-rank'>#5</td><td class='col-subtopic'><strong>Chemical Kinetics</strong> › Zero, First &amp; Second Order Kinetics</td><td class='num col-ratio' data-label='2024–26'><strong>40/58</strong></td><td class='num col-ratio' data-label='2025–26'>27/38</td><td class='num col-ratio' data-label='All 150'>97/150</td></tr><tr><td class='num col-rank'>#6</td><td class='col-subtopic'><strong>General Organic Chemistry (GOC)</strong> › Inductive, Resonance, Mesomeric &amp; Hyperconjugation</td><td class='num col-ratio' data-label='2024–26'><strong>39/58</strong></td><td class='num col-ratio' data-label='2025–26'>25/38</td><td class='num col-ratio' data-label='All 150'>71/150</td></tr><tr><td class='num col-rank'>#20</td><td class='col-subtopic'><strong>Structure of Atom</strong> › Energy, Radius &amp; Hydrogen Spectrum</td><td class='num col-ratio' data-label='2024–26'><strong>34/58</strong></td><td class='num col-ratio' data-label='2025–26'>26/38</td><td class='num col-ratio' data-label='All 150'>74/150</td></tr><tr><td class='num col-rank'>#13</td><td class='col-subtopic'><strong>Chemical Thermodynamics</strong> › Work, Heat, ΔU &amp; Reversible/Irreversible</td><td class='num col-ratio' data-label='2024–26'><strong>33/58</strong></td><td class='num col-ratio' data-label='2025–26'>25/38</td><td class='num col-ratio' data-label='All 150'>78/150</td></tr><tr><td class='num col-rank'>#3</td><td class='col-subtopic'><strong>Chemical Bonding and Molecular Structure</strong> › Hybridisation, Lone Pairs &amp; Geometry</td><td class='num col-ratio' data-label='2024–26'><strong>33/58</strong></td><td class='num col-ratio' data-label='2025–26'>18/38</td><td class='num col-ratio' data-label='All 150'>75/150</td></tr><tr><td class='num col-rank'>#26</td><td class='col-subtopic'><strong>Chemical Equilibrium</strong> › Kp-Kc Relation &amp; Reaction Quotient (Q)</td><td class='num col-ratio' data-label='2024–26'><strong>32/58</strong></td><td class='num col-ratio' data-label='2025–26'>23/38</td><td class='num col-ratio' data-label='All 150'>67/150</td></tr><tr><td class='num col-rank'>#23</td><td class='col-subtopic'><strong>Classification of Elements and Periodicity</strong> › Ionisation Enthalpy &amp; Electron Gain Enthalpy</td><td class='num col-ratio' data-label='2024–26'><strong>30/58</strong></td><td class='num col-ratio' data-label='2025–26'>19/38</td><td class='num col-ratio' data-label='All 150'>62/150</td></tr><tr><td class='num col-rank'>#4</td><td class='col-subtopic'><strong>Amines and Diazonium Salts</strong> › Gabriel, Hofmann &amp; Basicity Order</td><td class='num col-ratio' data-label='2024–26'><strong>29/58</strong></td><td class='num col-ratio' data-label='2025–26'>21/38</td><td class='num col-ratio' data-label='All 150'>88/150</td></tr><tr><td class='num col-rank'>#10</td><td class='col-subtopic'><strong>p-Block Elements (Groups 15 to 18)</strong> › Oxides, Oxyacids &amp; Hydrides of N &amp; P</td><td class='num col-ratio' data-label='2024–26'><strong>29/58</strong></td><td class='num col-ratio' data-label='2025–26'>23/38</td><td class='num col-ratio' data-label='All 150'>79/150</td></tr><tr><td class='num col-rank'>#8</td><td class='col-subtopic'><strong>Biomolecules</strong> › Glucose, Fructose &amp; Disaccharides</td><td class='num col-ratio' data-label='2024–26'><strong>28/58</strong></td><td class='num col-ratio' data-label='2025–26'>20/38</td><td class='num col-ratio' data-label='All 150'>84/150</td></tr></tbody></table></div>
 
-  <h2 style="margin-top:28px">Top 12 Recurring Mathematics Subtopics</h2>
+  <h2 class="subtopic-heading">Top 12 Recurring Mathematics Subtopics</h2>
   <div class="table-wrap"><table class="subtopic-table"><thead><tr><th class="num">Rank</th><th>Chapter › Subtopic</th><th class="num">2024–26</th><th class="num">2025–26</th><th class="num">All 150</th></tr></thead><tbody><tr><td class='num col-rank'>#10</td><td class='col-subtopic'><strong>Area Under Curves</strong> › Area Between Two Curves</td><td class='num col-ratio' data-label='2024–26'><strong>51/58</strong></td><td class='num col-ratio' data-label='2025–26'>33/38</td><td class='num col-ratio' data-label='All 150'>107/150</td></tr><tr><td class='num col-rank'>#1</td><td class='col-subtopic'><strong>Vector Algebra</strong> › Magnitude, Collinearity &amp; Linear Combination</td><td class='num col-ratio' data-label='2024–26'><strong>45/58</strong></td><td class='num col-ratio' data-label='2025–26'>26/38</td><td class='num col-ratio' data-label='All 150'>131/150</td></tr><tr><td class='num col-rank'>#2</td><td class='col-subtopic'><strong>Differential Equations</strong> › Linear Differential Equations (IF)</td><td class='num col-ratio' data-label='2024–26'><strong>45/58</strong></td><td class='num col-ratio' data-label='2025–26'>28/38</td><td class='num col-ratio' data-label='All 150'>123/150</td></tr><tr><td class='num col-rank'>#3</td><td class='col-subtopic'><strong>Quadratic Equations</strong> › Bi-quadratic, Cubic &amp; Modulus Equations</td><td class='num col-ratio' data-label='2024–26'><strong>44/58</strong></td><td class='num col-ratio' data-label='2025–26'>26/38</td><td class='num col-ratio' data-label='All 150'>119/150</td></tr><tr><td class='num col-rank'>#8</td><td class='col-subtopic'><strong>Sequences and Series</strong> › Arithmetic Progression (AP)</td><td class='num col-ratio' data-label='2024–26'><strong>41/58</strong></td><td class='num col-ratio' data-label='2025–26'>27/38</td><td class='num col-ratio' data-label='All 150'>99/150</td></tr><tr><td class='num col-rank'>#12</td><td class='col-subtopic'><strong>Three Dimensional Geometry</strong> › Lines, Intersection &amp; Shortest Distance</td><td class='num col-ratio' data-label='2024–26'><strong>40/58</strong></td><td class='num col-ratio' data-label='2025–26'>22/38</td><td class='num col-ratio' data-label='All 150'>79/150</td></tr><tr><td class='num col-rank'>#4</td><td class='col-subtopic'><strong>Complex Numbers</strong> › Modulus, Conjugate &amp; Argument Properties</td><td class='num col-ratio' data-label='2024–26'><strong>36/58</strong></td><td class='num col-ratio' data-label='2025–26'>21/38</td><td class='num col-ratio' data-label='All 150'>105/150</td></tr><tr><td class='num col-rank'>#43</td><td class='col-subtopic'><strong>Parabola</strong> › Focus, Directrix, Latus Rectum &amp; Chords</td><td class='num col-ratio' data-label='2024–26'><strong>36/58</strong></td><td class='num col-ratio' data-label='2025–26'>29/38</td><td class='num col-ratio' data-label='All 150'>73/150</td></tr><tr><td class='num col-rank'>#5</td><td class='col-subtopic'><strong>Definite Integration</strong> › Substitution, By Parts &amp; Partial Fractions</td><td class='num col-ratio' data-label='2024–26'><strong>32/58</strong></td><td class='num col-ratio' data-label='2025–26'>17/38</td><td class='num col-ratio' data-label='All 150'>83/150</td></tr><tr><td class='num col-rank'>#11</td><td class='col-subtopic'><strong>Circles</strong> › Equation, Centre, Radius &amp; Intercepts</td><td class='num col-ratio' data-label='2024–26'><strong>32/58</strong></td><td class='num col-ratio' data-label='2025–26'>18/38</td><td class='num col-ratio' data-label='All 150'>81/150</td></tr><tr><td class='num col-rank'>#19</td><td class='col-subtopic'><strong>Maxima and Minima (Application of Derivatives)</strong> › Local/Global Maxima &amp; Minima</td><td class='num col-ratio' data-label='2024–26'><strong>32/58</strong></td><td class='num col-ratio' data-label='2025–26'>20/38</td><td class='num col-ratio' data-label='All 150'>74/150</td></tr><tr><td class='num col-rank'>#18</td><td class='col-subtopic'><strong>Permutations and Combinations</strong> › Arrangement, Repetition &amp; Restrictions</td><td class='num col-ratio' data-label='2024–26'><strong>31/58</strong></td><td class='num col-ratio' data-label='2025–26'>23/38</td><td class='num col-ratio' data-label='All 150'>77/150</td></tr></tbody></table></div>
 </section>
 
 </main>
 <footer>
   <div class="wrap foot">
-    <div><strong style="color:var(--ink)">JEE PYQ MASTER</strong> — Free JEE Main 2019–2026 PYQs (150 Shifts, 12,690 Questions).</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <div><strong class="foot-brand">JEE PYQ MASTER</strong> — Free JEE Main 2019–2026 PYQs (150 Shifts, 12,690 Questions).</div>
+    <div class="foot-links">
       <a href="/2027-high-roi">2027 High-ROI</a>
       <a href="/sitemap.xml">Sitemap</a>
       <a href="https://jee-pyq-master-frontend.k63920710.workers.dev/privacy.html">Privacy</a>
