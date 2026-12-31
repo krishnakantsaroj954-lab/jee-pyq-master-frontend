@@ -36,13 +36,16 @@ body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-a
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,calc(100% - 32px));margin-inline:auto}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.top{position:sticky;top:0;z-index:20;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:20;height:64px;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#119e8e,#07303c);color:#e8fffb;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink2)}
-.nav-links a{padding:6px 10px;border-radius:8px}
+.nav-strip{position:sticky;top:0;z-index:21;height:64px;margin-top:-64px;pointer-events:none;display:flex;align-items:center}
+.nav-strip-inner{display:flex;align-items:center;justify-content:center;height:100%;pointer-events:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:13px;font-weight:600;color:var(--ink2);pointer-events:auto}
+.nav-links a{padding:6px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s}
 .nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
+.nav-links a:focus-visible,.brand:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.98)}
 .btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
@@ -102,9 +105,19 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
 .foot a:hover{color:var(--accent)}
 @media(max-width:860px){
   .hero,.dark-band{grid-template-columns:1fr}
+  .hero{padding:20px 0 28px;gap:20px}
   .stats-strip{grid-template-columns:repeat(2,1fr)}
   .grid3,.grid2{grid-template-columns:1fr}
-  .nav-links{width:100%}
+  .top{height:56px}
+  .nav{gap:10px}
+  .logo{width:32px;height:32px;border-radius:9px;font-size:12px}
+  .top .btn-sm{padding:7px 13px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .nav-strip{position:relative;top:auto;z-index:10;height:auto;margin-top:0;pointer-events:auto;background:var(--canvas);border-bottom:1px solid var(--line)}
+  .nav-strip::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(to left,var(--canvas) 18%,rgba(246,250,249,0))}
+  .nav-strip-inner{width:100%;justify-content:flex-start;pointer-events:auto}
+  .nav-links{width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:6px 40px 6px 16px;gap:6px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{padding:7px 12px}
 }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "JEE PYQ MASTER", "url": "https://jeepyqmaster.pages.dev/", "description": "Free JEE Main 2019–2026 chapter-wise previous year questions (12,690 official Qs across 150 shifts), CBT mocks, diagrams, and topic/subtopic filters."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JEE PYQ MASTER completely free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 12,690 official JEE Main PYQs from 2019 to 2026 (150 shifts) with diagrams, solutions, and CBT mock tests are 100% free with Guest access — no login required to start practicing."}}, {"@type": "Question", "name": "Which years and shifts are included?", "acceptedAnswer": {"@type": "Answer", "text": "Every JEE Main B.E./B.Tech shift from 2019 through 2026 is included: 150 verified shifts totaling 12,690 questions (4,230 Physics, 4,230 Chemistry, 4,230 Mathematics)."}}, {"@type": "Question", "name": "Are 2024+ rationalized syllabus topics tagged separately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pre-2024 deleted topics are separated so JEE Main 2027 aspirants can focus cleanly on high-ROI chapters and subtopics."}}, {"@type": "Question", "name": "Can I practice without creating an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, click Start Solving Free (No Login) to practice as a guest immediately. Google Sign-In is optional if you want cloud progress sync across devices."}}]}]</script>
@@ -113,16 +126,20 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="/"><span class="logo">JM</span><span>JEE PYQ MASTER</span></a>
+    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
+  </div>
+</header>
+<div class="nav-strip">
+  <div class="wrap nav-strip-inner">
     <nav class="nav-links" aria-label="Primary">
-      <a href="/" class="active">Home</a>
+      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/physics-pyqs">Physics</a>
       <a href="/chemistry-pyqs">Chemistry</a>
       <a href="/maths-pyqs">Maths</a>
       <a href="/2027-high-roi">2027 Pack</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
   </div>
-</header>
+</div>
 <main class="wrap">
 
 <section class="hero">
