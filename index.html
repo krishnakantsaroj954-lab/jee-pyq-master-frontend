@@ -29,29 +29,36 @@
   --accent:#0c8577;--accent-h:#096c61;--accent-soft:#e3f6f2;--bright:#4ae0c8;
   --ok:#15803d;--ok-bg:#dcfce7;--err:#b91c1c;--err-bg:#fee2e2;
   --shadow:0 20px 50px -22px rgba(7,32,43,.22),0 4px 12px -4px rgba(7,32,43,.08);
+  --touch:44px;--focus-ring:#096c61;--focus-ring-dark:#4ae0c8;--focus-offset:2px;
+  --shadow-hover:0 16px 36px -18px rgba(7,32,43,.24),0 6px 16px -6px rgba(12,133,119,.16);
+  --pill-ink:#096c61;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--canvas);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.6}
 a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--focus-ring);outline-offset:var(--focus-offset)}
 .wrap{width:min(1140px,calc(100% - 32px));margin-inline:auto}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.top{position:sticky;top:0;z-index:20;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em}
+.top{position:sticky;top:0;z-index:20;height:64px;background:rgba(246,250,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;height:100%;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
 .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#119e8e,#07303c);color:#e8fffb;display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink2)}
-.nav-links a{padding:6px 10px;border-radius:8px}
+.nav-strip{position:sticky;top:0;z-index:21;height:64px;margin-top:-64px;pointer-events:none;display:flex;align-items:center}
+.nav-strip-inner{display:flex;align-items:center;justify-content:center;height:100%;pointer-events:none}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;font-size:13px;font-weight:600;color:var(--ink2);pointer-events:auto}
+.nav-links a{min-height:var(--touch);display:inline-flex;align-items:center;padding:6px 10px;border-radius:8px;white-space:nowrap;flex-shrink:0;transition:background .15s,color .15s}
 .nav-links a:hover,.nav-links a.active{background:var(--accent-soft);color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s}
+.nav-links a:focus-visible,.brand:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{min-height:var(--touch);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:11px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s}
 .btn:active{transform:scale(.98)}
-.btn-sm{padding:8px 14px;font-size:13px;border-radius:9px}
+.btn-sm{min-height:var(--touch);padding:10px 16px;font-size:13px;border-radius:9px}
 .btn-primary{background:var(--accent);color:#fff}
 .btn-primary:hover{background:var(--accent-h)}
 .btn-secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .btn-secondary:hover{background:var(--subtle)}
 .hero{padding:46px 0 36px;display:grid;grid-template-columns:1.08fr .92fr;gap:32px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;border:1px solid rgba(12,133,119,.22)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--pill-ink);font-size:12px;font-weight:700;border:1px solid rgba(12,133,119,.22)}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12;letter-spacing:-.03em;margin:14px 0 14px}
 h1 em{font-style:normal;color:var(--accent)}
 .lead{font-size:16px;color:var(--ink2);margin:0 0 22px;max-width:560px}
@@ -61,7 +68,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .preview{overflow:hidden}
 .pv-head{background:var(--ocean);color:#eefaf8;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700}
 .pv-tabs{display:flex;gap:4px}
-.pv-tab{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:#d6ece9;border:0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
+.pv-tab{min-height:var(--touch);display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);color:#d6ece9;border:0;border-radius:7px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .pv-tab:hover{background:rgba(255,255,255,.18)}
 .pv-tab:focus-visible{outline:2px solid var(--bright);outline-offset:2px}
 .pv-tab.active{background:var(--bright);color:var(--ocean)}
@@ -73,7 +80,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .pv-meta{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .pv-q{font-weight:600;font-size:14.5px;margin:0 0 14px;color:var(--ink)}
 .pv-opts{display:grid;gap:8px}
-.pv-opt{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--canvas);font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.pv-opt{text-align:left;min-height:var(--touch);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--canvas);font-size:13.5px;cursor:pointer;display:flex;gap:10px;align-items:center;color:var(--ink);transition:border-color .15s,background .15s}
 .pv-opt:hover:not(:disabled){border-color:var(--accent)}
 .pv-opt:disabled{cursor:default}
 .pv-opt.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
@@ -101,6 +108,11 @@ h1 em{font-style:normal;color:var(--accent)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+a.tile{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow-hover)}
+a.tile strong{display:inline-flex;align-items:center;gap:4px}
+a.tile .tile-arrow{display:inline-block;transition:transform .16s ease}
+a.tile:hover .tile-arrow,a.tile:focus-visible .tile-arrow{transform:translateX(4px)}
 .tile h3{margin:0;font-size:17px}
 .tile p{margin:0;font-size:13.5px;color:var(--ink2);flex:1}
 .tile .tag{font-size:11.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
@@ -113,20 +125,38 @@ th{background:var(--subtle);font-weight:700;font-size:12.5px;color:var(--ink2);w
 tr:last-child td{border-bottom:0}
 .num{text-align:right;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .bar{display:inline-block;height:8px;border-radius:99px;background:var(--accent);vertical-align:middle;margin-right:8px}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer;font-size:14.5px}
-details p{margin:8px 0 0;color:var(--ink2);font-size:14px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;font-size:14.5px;min-height:var(--touch);padding:11px 0;line-height:1.45;border-radius:8px}
+details p{margin:0 0 12px;color:var(--ink2);font-size:14px}
+details p a{display:inline-flex;align-items:center;min-height:var(--touch);padding:0 4px;margin:-10px -4px;border-radius:6px}
+details p a,p a:not(.btn){color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+details p a:hover,details p a:focus-visible,p a:not(.btn):hover,p a:not(.btn):focus-visible{color:var(--accent-h);text-decoration-thickness:2px}
 footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;color:var(--muted);font-size:13px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.foot a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch);min-width:var(--touch);padding:0 6px;border-radius:8px;transition:color .15s}
 .foot a:hover{color:var(--accent)}
 @media(max-width:860px){
   .hero,.dark-band{grid-template-columns:1fr}
+  .hero{padding:20px 0 28px;gap:20px}
   .stats-strip{grid-template-columns:repeat(2,1fr)}
   .grid3,.grid2{grid-template-columns:1fr}
-  .nav-links{width:100%}
   .pv-tab{padding:5px 8px}
   .pv-actions{align-items:stretch}
   .pv-actions-main{flex:1 1 auto}
+  .top{height:56px}
+  .nav{gap:10px}
+  .logo{width:32px;height:32px;border-radius:9px;font-size:12px}
+  .top .btn-sm{padding:7px 13px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+  .nav-strip{position:relative;top:auto;z-index:10;height:auto;margin-top:0;pointer-events:auto;background:var(--canvas);border-bottom:1px solid var(--line)}
+  .nav-strip::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44px;pointer-events:none;background:linear-gradient(to left,var(--canvas) 18%,rgba(246,250,249,0))}
+  .nav-strip-inner{width:100%;justify-content:flex-start;pointer-events:auto}
+  .nav-links{width:100%;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:6px 40px 6px 16px;gap:6px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{padding:7px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.btn:active,a.tile,a.tile:hover,a.tile:focus-visible,a.tile .tile-arrow,a.tile:hover .tile-arrow,a.tile:focus-visible .tile-arrow{transition:none;transform:none}
 }
 </style>
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "JEE PYQ MASTER", "url": "https://jeepyqmaster.pages.dev/", "description": "Free JEE Main 2019–2026 chapter-wise previous year questions (12,690 official Qs across 150 shifts), CBT mocks, diagrams, and topic/subtopic filters."}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is JEE PYQ MASTER completely free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All 12,690 official JEE Main PYQs from 2019 to 2026 (150 shifts) with diagrams, solutions, and CBT mock tests are 100% free with Guest access — no login required to start practicing."}}, {"@type": "Question", "name": "Which years and shifts are included?", "acceptedAnswer": {"@type": "Answer", "text": "Every JEE Main B.E./B.Tech shift from 2019 through 2026 is included: 150 verified shifts totaling 12,690 questions (4,230 Physics, 4,230 Chemistry, 4,230 Mathematics)."}}, {"@type": "Question", "name": "Are 2024+ rationalized syllabus topics tagged separately?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pre-2024 deleted topics are separated so JEE Main 2027 aspirants can focus cleanly on high-ROI chapters and subtopics."}}, {"@type": "Question", "name": "Can I practice without creating an account?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, click Start Solving Free (No Login) to practice as a guest immediately. Google Sign-In is optional if you want cloud progress sync across devices."}}]}]</script>
@@ -135,16 +165,20 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="/"><span class="logo">JM</span><span>JEE PYQ MASTER</span></a>
+    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
+  </div>
+</header>
+<div class="nav-strip">
+  <div class="wrap nav-strip-inner">
     <nav class="nav-links" aria-label="Primary">
-      <a href="/" class="active">Home</a>
+      <a href="/" class="active" aria-current="page">Home</a>
       <a href="/physics-pyqs">Physics</a>
       <a href="/chemistry-pyqs">Chemistry</a>
       <a href="/maths-pyqs">Maths</a>
       <a href="/2027-high-roi">2027 Pack</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="https://jee-pyq-master-frontend.k63920710.workers.dev/app">Start Free →</a>
   </div>
-</header>
+</div>
 <main class="wrap">
 
 <section class="hero">
@@ -194,19 +228,19 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
       <span class="tag">Physics · 4,230 Qs</span>
       <h3>34 Chapters &amp; Weightage</h3>
       <p>From Rotational Motion &amp; Dimensions to Ray Optics, Modern Physics &amp; Logic Gates — see exact 2024–2026 shift frequency.</p>
-      <strong style="color:var(--accent);font-size:13px">View Physics Breakdown →</strong>
+      <strong style="color:var(--accent);font-size:13px">View Physics Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
     <a class="tile" href="/chemistry-pyqs">
       <span class="tag">Chemistry · 4,230 Qs</span>
       <h3>29 Chapters &amp; Weightage</h3>
       <p>d &amp; f Block, Coordination Compounds, Kinetics, GOC, Biomolecules &amp; Thermodynamics ranked by real recent frequency.</p>
-      <strong style="color:var(--accent);font-size:13px">View Chemistry Breakdown →</strong>
+      <strong style="color:var(--accent);font-size:13px">View Chemistry Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
     <a class="tile" href="/maths-pyqs">
       <span class="tag">Mathematics · 4,230 Qs</span>
       <h3>30 Chapters &amp; Weightage</h3>
       <p>Vectors, 3D Lines, Differential Equations, Area Under Curves, Quadratic, AP &amp; Matrices with exact recurring subtopics.</p>
-      <strong style="color:var(--accent);font-size:13px">View Maths Breakdown →</strong>
+      <strong style="color:var(--accent);font-size:13px">View Maths Breakdown <span class="tile-arrow" aria-hidden="true">→</span></strong>
     </a>
   </div>
 </section>
@@ -222,9 +256,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
     </div>
   </div>
   <div style="display:grid;gap:10px;font-size:13.5px" class="mono">
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Physics (100 st)</span><strong style="color:var(--bright)">min 18 · avg 22.0/25</strong></div>
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Chemistry (45 st)</span><strong style="color:var(--bright)">min 15 · avg 18.3/25</strong></div>
-    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between"><span>Maths (43 st)</span><strong style="color:var(--bright)">min 15 · avg 19.9/25</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Physics (100 st)</span><strong style="color:var(--bright)">min 18 · avg 22.0 Qs/shift</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Chemistry (45 st)</span><strong style="color:var(--bright)">min 15 · avg 18.3 Qs/shift</strong></div>
+    <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>Maths (43 st)</span><strong style="color:var(--bright)">min 15 · avg 19.9 Qs/shift</strong></div>
+    <p style="margin:2px 0 0;font-size:12px;line-height:1.45;color:#b8d7d3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif">58-shift averages (2024–2026): 2024 shifts had 30 questions per subject; 2025–2026 shifts had 25 questions per subject.</p>
   </div>
 </section>
 
@@ -244,7 +279,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:24px 0 36px;colo
   <details><summary>Is JEE PYQ MASTER completely free?</summary><p>Yes. All 12,690 official JEE Main PYQs (2019–2026), diagrams, solutions, and CBT mocks are 100% free with instant Guest access.</p></details>
   <details><summary>Which JEE Main papers are covered?</summary><p>All 150 verified B.E./B.Tech shifts from 2019 through 2026 (including Jan &amp; Apr 2026 sessions), evenly balanced across Physics (4,230), Chemistry (4,230), and Mathematics (4,230).</p></details>
   <details><summary>Is login required to start practicing?</summary><p>No. Tap <strong>Start Solving Free (No Login)</strong> to jump straight in as a guest. Google Sign-In is completely optional for cloud progress sync.</p></details>
-  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi" style="color:var(--accent);font-weight:700">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
+  <details><summary>Are deleted syllabus topics separated for JEE Main 2027?</summary><p>Yes. Check the <a href="/2027-high-roi">2027 High-ROI Pack</a> page for the clean 2024+ rationalized syllabus list and exact 58-shift empirical proof.</p></details>
 </section>
 
 <script>
